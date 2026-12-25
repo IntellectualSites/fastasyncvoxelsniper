@@ -62,9 +62,10 @@ public class SniperRegistry {
     public Sniper registerAndGetSniper(Player player) {
         UUID uuid = player.getUniqueId();
         Sniper sniper = getSniper(uuid);
-        if (Bukkit.getPlayer(uuid) != player) {
+        Player onlinePlayer = Bukkit.getPlayer(uuid);
+        if (onlinePlayer != player) {
             // Not the online player for this UUID: do not keep a reference to it.
-            return sniper == null ? new Sniper(player) : sniper;
+            return sniper == null || onlinePlayer == null ? new Sniper(player) : sniper;
         }
         if (sniper == null) {
             sniper = new Sniper(player);

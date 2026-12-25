@@ -6,6 +6,7 @@ import com.thevoxelbox.voxelsniper.sniper.Sniper;
 import com.thevoxelbox.voxelsniper.sniper.SniperRegistry;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.PlayerQuitEvent;
 
 public class PlayerQuitListener implements Listener<PlayerQuitEvent> {
@@ -18,7 +19,9 @@ public class PlayerQuitListener implements Listener<PlayerQuitEvent> {
         this.config = plugin.getVoxelSniperConfig();
     }
 
-    @EventHandler
+    // Run last: the player still counts as online during this event, so a command run by another quit handler
+    // after this one would store the player in the registry again.
+    @EventHandler(priority = EventPriority.MONITOR)
     @Override
     public void listen(final PlayerQuitEvent event) {
         unregisterSniper(event.getPlayer());

@@ -335,12 +335,15 @@ public class Sniper implements SniperCommander {
             print(Caption.of("voxelsniper.error.unexpected"));
             return false;
         } finally {
-            session.remember(editSession);
-            editSession.flushQueue();
-            WorldEdit.getInstance().flushBlockBag(wePlayer, editSession);
-            // The request is kept per thread; clear it so the worker thread does not hold this edit session
-            // (and the player behind it) until its next task.
-            Request.reset();
+            try {
+                session.remember(editSession);
+                editSession.flushQueue();
+                WorldEdit.getInstance().flushBlockBag(wePlayer, editSession);
+            } finally {
+                // The request is kept per thread; clear it so the worker thread does not hold this edit session
+                // (and the player behind it) until its next task, even if the cleanup above fails.
+                Request.reset();
+            }
         }
     }
 
