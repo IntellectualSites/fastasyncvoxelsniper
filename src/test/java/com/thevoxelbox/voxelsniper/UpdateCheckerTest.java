@@ -22,18 +22,28 @@ public class UpdateCheckerTest {
     }
 
     @Test
-    public void updateCheckFromResponseParsesVersion() {
+    public void latestVersionStripsPluginName() {
         String response = "[{\"name\":\"FastAsyncVoxelSniper 3.4.1\"}]";
-        double result = UpdateCheckerParser.versionFromResponse(33.0, response);
-        assertEquals(34.1, result, 0.0001);
-        // parser doesn't set plugin static title; ensure parser parsed the name correctly
-        assertEquals("FastAsyncVoxelSniper 3.4.1", UpdateCheckerParser.extractLatestNameFromResponse(response));
+        assertEquals("3.4.1", UpdateCheckerParser.latestVersionFromResponse(response));
     }
 
     @Test
-    public void updateCheckFromResponseReturnsCurrentWhenNoName() {
-        String response = "[]";
-        double result = UpdateCheckerParser.versionFromResponse(33.0, response);
-        assertEquals(33.0, result, 0.0001);
+    public void latestVersionIsNullWhenNoName() {
+        assertNull(UpdateCheckerParser.latestVersionFromResponse("[]"));
+    }
+
+    @Test
+    public void comparesVersionsNumerically() {
+        assertTrue(UpdateCheckerParser.compareVersions("3.2.10", "3.2.9") > 0);
+        assertTrue(UpdateCheckerParser.compareVersions("3.2.10", "3.2.5") > 0);
+        assertTrue(UpdateCheckerParser.compareVersions("3.10.0", "3.9.9") > 0);
+        assertTrue(UpdateCheckerParser.compareVersions("3.2.5", "3.2.6") < 0);
+        assertEquals(0, UpdateCheckerParser.compareVersions("3.2.5", "3.2.5"));
+        assertEquals(0, UpdateCheckerParser.compareVersions("3.3", "3.3.0"));
+    }
+
+    @Test
+    public void rejectsNonNumericVersions() {
+        assertThrows(NumberFormatException.class, () -> UpdateCheckerParser.compareVersions("latest", "3.2.5"));
     }
 }

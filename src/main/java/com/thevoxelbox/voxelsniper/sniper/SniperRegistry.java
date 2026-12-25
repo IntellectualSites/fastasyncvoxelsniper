@@ -6,13 +6,14 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class SniperRegistry {
 
-    private final Map<UUID, Sniper> snipers = new HashMap<>();
+    // Accessed from the main thread and from async tab completion.
+    private final Map<UUID, Sniper> snipers = new ConcurrentHashMap<>();
 
     /**
      * Register sniper in registry.
@@ -67,12 +68,8 @@ public class SniperRegistry {
             // Not the online player for this UUID: do not keep a reference to it.
             return sniper == null || onlinePlayer == null ? new Sniper(player) : sniper;
         }
-        if (sniper == null) {
-            sniper = new Sniper(player);
-            register(sniper);
-        } else {
-            sniper.setPlayer(player);
-        }
+        sniper = this.snipers.computeIfAbsent(uuid, key -> new Sniper(player));
+        sniper.setPlayer(player);
         return sniper;
     }
 

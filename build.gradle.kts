@@ -61,7 +61,7 @@ tasks.test {
 }
 
 tasks.compileJava.configure {
-    sourceCompatibility = "21"
+    options.release.set(21)
 }
 
 configurations.all {
@@ -97,7 +97,7 @@ tasks {
 
     javadoc {
         val opt = options as StandardJavadocDocletOptions
-        opt.links("https://jd.papermc.io/paper/26.2/")
+        opt.links("https://jd.papermc.io/paper/26.3/")
         opt.links("https://intellectualsites.github.io/fastasyncworldedit-javadocs/worldedit-core/")
         opt.noTimestamp()
     }
@@ -191,7 +191,7 @@ mavenPublishing {
 
 // Keep in sync with FAWE versions
 val supportedVersions: List<String> = listOf("1.21.1", "1.21.4", "1.21.5", "1.21.6", "1.21.7", "1.21.8", "1.21.9", "1.21.10",
-        "1.21.11", "26.1", "26.1.1", "26.1.2", "26.2")
+        "1.21.11", "26.1", "26.1.1", "26.1.2", "26.2", "26.3")
 
 modrinth {
     token.set(System.getenv("MODRINTH_TOKEN"))
@@ -201,7 +201,7 @@ modrinth {
     versionType.set("release")
     uploadFile.set(file("build/libs/${rootProject.name}-${project.version}.jar"))
     gameVersions.addAll(supportedVersions)
-    loaders.addAll(listOf("paper", "purpur", "spigot"))
+    loaders.addAll(listOf("paper"))
     dependencies {
         required.project("fastasyncworldedit")
     }

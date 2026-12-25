@@ -31,6 +31,7 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.incendo.serverlib.ServerLib;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -59,8 +60,6 @@ public class VoxelSniperPlugin extends JavaPlugin {
     private SniperRegistry sniperRegistry;
     private PatternParser patternParser;
     private CommandRegistry commandRegistry;
-    private double newVersion = 0;
-    private double currentVersion = 0;
 
     public static JavaPlugin getPlugin() {
         return plugin;
@@ -87,24 +86,23 @@ public class VoxelSniperPlugin extends JavaPlugin {
         ServerLib.isJavaSixteen();
         PaperLib.suggestPaper(this);
         currentVersionTitle = getDescription().getVersion().split("-")[0];
-        currentVersion = Double.parseDouble(currentVersionTitle.replaceFirst("\\.", ""));
         // Don't register task if update check is unwanted
         if (!voxelSniperConfig.isUpdateCheckerEnabled()) {
             return;
         }
         this.getServer().getScheduler().runTaskTimerAsynchronously(this, () -> {
             try {
-                newVersion = updateCheck(currentVersion);
-                if (Double.isNaN(newVersion)) {
+                Integer comparison = updateCheck(currentVersionTitle);
+                if (comparison == null) {
                     updateCheckFailed = true;
-                } else if (newVersion > currentVersion) {
+                } else if (comparison > 0) {
                     hasUpdate = true;
                     LOGGER.info("An update for FastAsyncVoxelSniper is available.");
                     LOGGER.info("You are running version {}, the latest version is {}", currentVersionTitle, newVersionTitle);
                     LOGGER.info("Update at https://modrinth.com/plugin/fastasyncvoxelsniper");
-                } else if (currentVersion == newVersion) {
+                } else if (comparison == 0) {
                     LOGGER.info("Your version is up to date.");
-                } else if (currentVersion > newVersion) {
+                } else {
                     LOGGER.info(
                             "You are using a snapshot release or a custom version. This is not a stable release found on https://modrinth.com/plugin/fastasyncvoxelsniper.");
                 }
@@ -270,7 +268,9 @@ public class VoxelSniperPlugin extends JavaPlugin {
 
     // Borrowed from Vault - Updated to workaround JSON removal from paper
 
-    private double updateCheck(double currentVersion) {
+    // Compares the latest version to the current one: positive if an update is available, null if the check failed.
+    @Nullable
+    private Integer updateCheck(String currentVersion) {
         try {
 
             URI uri = URI.create("https://api.curseforge.com/servermods/files?projectids=454430");
@@ -286,20 +286,20 @@ public class VoxelSniperPlugin extends JavaPlugin {
             }
             final String response = sb.toString();
 
-            String lastName = UpdateCheckerParser.extractLatestNameFromResponse(response);
+            String latestVersion = UpdateCheckerParser.latestVersionFromResponse(response);
 
-            if (lastName == null) {
+            if (latestVersion == null) {
                 LOGGER.warn("No files found, or Feed URL is bad.");
-                return currentVersion;
+                return 0;
             }
-            newVersionTitle = lastName.replace("FastAsyncVoxelSniper", "").trim();
-            return Double.parseDouble(newVersionTitle.replaceFirst("\\.", "").trim());
+            newVersionTitle = latestVersion;
+            return UpdateCheckerParser.compareVersions(latestVersion, currentVersion);
         } catch (IOException ignored) {
             LOGGER.error("Unable to connect to api.curseforge.com to check for updates. Improper firewall configuration?");
         } catch (NumberFormatException e) {
             LOGGER.warn("Unable to parse version string: {}", newVersionTitle, e);
         }
-        return Double.NaN;
+        return null;
     }
 
 }

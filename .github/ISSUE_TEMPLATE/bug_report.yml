@@ -17,7 +17,6 @@ body:
       multiple: false
       options:
         - Paper
-        - Spigot
     validations:
       required: true
 
@@ -27,7 +26,7 @@ body:
       description: Which server version version you using? If your server version is not listed, it is not supported. Update to a supported version first.
       multiple: false
       options:
-        - '26.2.x'
+        - '26.3.x'
         - '1.21.x'
     validations:
       required: true
@@ -89,6 +88,8 @@ body:
       description: Make sure you have followed each of the steps outlined here.
       options:
         - label: I have included a debugpaste.
+          required: true
+        - label: I am using the newest build from https://modrinth.com/plugin/fastasyncvoxelsniper and the issue still persists.
           required: true
 
   - type: textarea
