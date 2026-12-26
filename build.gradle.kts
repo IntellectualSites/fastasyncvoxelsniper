@@ -25,17 +25,14 @@ repositories {
 }
 
 dependencies {
-    implementation(platform("com.intellectualsites.bom:bom-newest:1.56"))
     // Platform expectations
     compileOnly(libs.paper)
-    compileOnly("org.apache.logging.log4j:log4j-api")
 
     // Annotations
     compileOnly(libs.annotations)
 
     // Plugins
-    compileOnly("com.fastasyncworldedit:FastAsyncWorldEdit-Bukkit")
-    compileOnly("com.fastasyncworldedit:FastAsyncWorldEdit-Core")
+    compileOnly(libs.faweBukkit)
 
     // Cloud command system
     implementation(libs.cloudcore)
@@ -44,11 +41,11 @@ dependencies {
     implementation(libs.cloudpaper)
 
     // Third party
-    implementation("dev.notmyfault.serverlib:ServerLib")
-    implementation("org.bstats:bstats-base")
-    implementation("org.bstats:bstats-bukkit")
-    implementation("io.papermc:paperlib")
-    implementation("com.intellectualsites.paster:Paster")
+    implementation(libs.serverlib)
+    implementation(libs.bstatsBase)
+    implementation(libs.bstatsBukkit)
+    implementation(libs.paperlib)
+    implementation(libs.paster)
 
     // Testing
     testImplementation("org.junit.jupiter:junit-jupiter-api:6.1.3")
