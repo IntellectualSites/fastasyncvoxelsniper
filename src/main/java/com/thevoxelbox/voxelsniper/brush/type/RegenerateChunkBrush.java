@@ -20,7 +20,7 @@ import org.jetbrains.annotations.NotNull;
  */
 @RequireToolkit
 @CommandMethod(value = "brush|b regenerate_chunk|regeneratechunk|rc")
-@CommandPermission("voxelsniper.brush.ellipsoid")
+@CommandPermission("voxelsniper.brush.regeneratechunk")
 public class RegenerateChunkBrush extends AbstractBrush {
 
     private static final String DEFAULT_BIOME = "default";

@@ -12,6 +12,7 @@ import com.thevoxelbox.voxelsniper.brush.property.BrushPattern;
 import com.thevoxelbox.voxelsniper.command.VoxelCommandElement;
 import com.thevoxelbox.voxelsniper.config.VoxelSniperConfig;
 import com.thevoxelbox.voxelsniper.sniper.SniperCommander;
+import com.thevoxelbox.voxelsniper.util.minecraft.PatternBlockTypes;
 import org.bukkit.command.CommandSender;
 
 import java.util.List;
@@ -59,7 +60,7 @@ public abstract class AbstractPatternArgument<T extends Pattern> implements Voxe
             );
             CommandSender sender = commander.getCommandSender();
             if (!sender.hasPermission("voxelsniper.ignorelimitations")
-                    && config.getLitesniperRestrictedMaterials().contains(getPatternResource(input, pattern))) {
+                    && containsRestrictedMaterial(pattern)) {
                 throw new VoxelCommandElementParseException(input, Caption.of(
                         "voxelsniper.command.not-allowed",
                         input
@@ -76,6 +77,10 @@ public abstract class AbstractPatternArgument<T extends Pattern> implements Voxe
         }
     }
 
-    protected abstract String getPatternResource(String input, T pattern);
+    private boolean containsRestrictedMaterial(T pattern) {
+        List<String> restrictedMaterials = config.getLitesniperRestrictedMaterials();
+        return PatternBlockTypes.collect(pattern).stream()
+                .anyMatch(blockType -> restrictedMaterials.contains(blockType.getResource()));
+    }
 
 }
