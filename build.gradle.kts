@@ -48,9 +48,9 @@ dependencies {
     implementation(libs.paster)
 
     // Testing
-    testImplementation("org.junit.jupiter:junit-jupiter-api:6.1.3")
-    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:6.1.3")
-    testImplementation("org.junit.platform:junit-platform-launcher:6.1.3")
+    testImplementation(libs.junitApi)
+    testRuntimeOnly(libs.junitEngine)
+    testImplementation(libs.junitLauncher)
 }
 
 tasks.test {
