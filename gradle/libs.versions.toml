@@ -20,7 +20,7 @@ pluginyml = "0.6.0"
 publish = "0.37.0"
 minotaur = "2.10.0"
 runPaper = "3.2.0"
-paperApi = "26.3.build.277-stable"
+paperApi = "1.21.1-R0.1-SNAPSHOT"
 
 [libraries]
 
