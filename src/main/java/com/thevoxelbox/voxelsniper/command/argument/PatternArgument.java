@@ -33,9 +33,4 @@ public class PatternArgument extends AbstractPatternArgument<Pattern> {
         return super.parsePattern(commandContext, inputQueue);
     }
 
-    @Override
-    protected String getPatternResource(String input, Pattern pattern) {
-        return input;
-    }
-
 }

@@ -19,7 +19,7 @@ import java.util.List;
  */
 @RequireToolkit
 @CommandMethod(value = "brush|b spline|sp")
-@CommandPermission("voxelsniper.brush.ellipsoid")
+@CommandPermission("voxelsniper.brush.spline")
 public class SplineBrush extends AbstractPerformerBrush {
 
     private final List<BlockVector3> endPts = new ArrayList<>();

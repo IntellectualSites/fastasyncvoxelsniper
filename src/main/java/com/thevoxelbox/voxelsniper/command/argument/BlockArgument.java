@@ -34,9 +34,4 @@ public class BlockArgument extends AbstractPatternArgument<BaseBlock> {
         return super.parsePattern(commandContext, inputQueue);
     }
 
-    @Override
-    protected String getPatternResource(String input, BaseBlock pattern) {
-        return pattern.getBlockType().getResource();
-    }
-
 }
