@@ -2,6 +2,15 @@
 # Annotations
 annotations = "26.1.0"
 
+# Plugins
+fawe = "2.15.0"
+
+# Third party
+serverlib = "2.3.7"
+bstats = "3.2.1"
+paperlib = "1.0.8"
+paster = "1.1.7"
+
 # Cloud command system
 cloud = "1.8.4"
 
@@ -26,6 +35,16 @@ cloudcore = { group = "cloud.commandframework", name = "cloud-core", version.ref
 cloudannotations = { group = "cloud.commandframework", name = "cloud-annotations", version.ref = "cloud" }
 cloudbukkit = { group = "cloud.commandframework", name = "cloud-bukkit", version.ref = "cloud" }
 cloudpaper = { group = "cloud.commandframework", name = "cloud-paper", version.ref = "cloud" }
+
+# Plugins
+faweBukkit = { group = "com.fastasyncworldedit", name = "FastAsyncWorldEdit-Bukkit", version.ref = "fawe" }
+
+# Third party
+serverlib = { group = "dev.notmyfault.serverlib", name = "ServerLib", version.ref = "serverlib" }
+bstatsBukkit = { group = "org.bstats", name = "bstats-bukkit", version.ref = "bstats" }
+bstatsBase = { group = "org.bstats", name = "bstats-base", version.ref = "bstats" }
+paperlib = { group = "io.papermc", name = "paperlib", version.ref = "paperlib" }
+paster = { group = "com.intellectualsites.paster", name = "Paster", version.ref = "paster" }
 
 [plugins]
 shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
